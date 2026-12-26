@@ -79,7 +79,6 @@ with s2:
         ["Hazir Ornek Veri Ile Dene (Juri Hizli Demo)", "Kendi CSV Dosyami Yukle"],
     )
     if secim.startswith("Hazir"):
-        # DUZELTME: n_redundant=1 eklendi (4 + 1 = 5 <= n_features=5)
         X_a, y_a = make_classification(
             n_samples=350,
             n_features=5,
@@ -136,7 +135,6 @@ with s2:
         X_tr, X_te, y_tr, y_te = train_test_split(
             X, y, test_size=0.2, random_state=42, stratify=strat
         )
-        # Egitim kumesinde tamamen bos kalan sutunlari cikar
         gecerli_sutunlar = X_tr.dropna(axis=1, how="all").columns
         X_tr = X_tr[gecerli_sutunlar]
         X_te = X_te[gecerli_sutunlar]
